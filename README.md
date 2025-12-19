@@ -7,7 +7,7 @@ int main() {
     printf("--- Bankomat Simulyasiyasi ---\n");
     
     while (1) {
-        printf("\n1. Balans\n2. Medaxil\n3. Mexaric\n4. Cixish\nSecim edin: ");
+        printf("\n1. Balans\n2."); Medaxil\n3. Mexaric\n4. Cixish\nSecim edin: ");
         scanf("%d", &secim);
 
         if (secim == 4) {
