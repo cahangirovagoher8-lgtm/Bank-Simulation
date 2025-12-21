@@ -2,42 +2,43 @@
 
 int main() {
     int secim;
-    float balans = 500.0, meblegh;
+    float balans = 1000;
 
-    printf("--- Bankomat Simulyasiyasi ---\n");
-    
-    while (1) {
-        printf("\n1. Balans\n2."); Medaxil\n3. Mexaric\n4. Cixish\nSecim edin: ");
-        scanf("%d", &secim);
+    printf("=== BANKOMAT ===\n");
+    printf("1. Balansa bax\n");
+    printf("2. Pul cek\n");
+    printf("3. Pul yatir\n");
+    printf("4. Cixis\n");
+    printf("Seciminizi edin: ");
+    scanf("%d", &secim);
 
-        if (secim == 4) {
-            printf("Sag olun!\n");
-            break;
-        }
-
-        switch (secim) {
-            case 1:
-                printf("Cari balansiniz: %.2f AZN\n", balans);
-                break;
-            case 2:
-                printf("Artirilacaq mebleghi daxil edin: ");
-                scanf("%f", &meblegh);
-                balans += meblegh;
-                printf("Yeni balans: %.2f AZN\n", balans);
-                break;
-            case 3:
-                printf("Cixarilacaq mebleghi daxil edin: ");
-                scanf("%f", &meblegh);
-                if (meblegh > balans)
-                    printf("Kifayet qeder vesait yoxdur!\n");
-                else {
-                    balans -= meblegh;
-                    printf("Pul cixarildi. Qaliq: %.2f AZN\n", balans);
-                }
-                break;
-            default:
-                printf("Yanlish secim! Yeniden yoxlayin.\n");
+    if (secim == 1) {
+        printf("Balansiniz: %.2f AZN\n", balans);
+    }
+    else if (secim == 2) {
+        float mebleg;
+        printf("Cekilecek mebleg: ");
+        scanf("%f", &mebleg);
+        if (mebleg <= balans) {
+            balans -= mebleg;
+            printf("Yeni balans: %.2f AZN\n", balans);
+        } else {
+            printf("Balans kifayet etmir!\n");
         }
     }
+    else if (secim == 3) {
+        float mebleg;
+        printf("Yatirilacaq mebleg: ");
+        scanf("%f", &mebleg);
+        balans += mebleg;
+        printf("Yeni balans: %.2f AZN\n", balans);
+    }
+    else if (secim == 4) {
+        printf("Cixis edildi.\n");
+    }
+    else {
+        printf("Yanlis secim!\n");
+    }
+
     return 0;
 }
